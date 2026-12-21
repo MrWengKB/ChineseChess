@@ -69,19 +69,12 @@ html, body {
   gap: 11px;
 }
 
-.brand-seal {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: var(--red-seal);
-  color: #FFFDF8;
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.28);
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(74, 44, 18, 0.2));
 }
 
 .brand-text h1 {
