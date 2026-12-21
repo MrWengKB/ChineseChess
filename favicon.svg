@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pieceBg" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="70%" stop-color="#F3E5C8"/>
+      <stop offset="100%" stop-color="#D8BC8E"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="33" r="28" fill="#8C6239" opacity="0.35"/>
+  <circle cx="32" cy="31" r="28" fill="url(#pieceBg)" stroke="#9A6B3E" stroke-width="2.2"/>
+  <circle cx="32" cy="31" r="23" fill="none" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="32" y="42" text-anchor="middle" font-family="'STKaiti','Kaiti SC','KaiTi','Songti SC',serif" font-size="30" font-weight="700" fill="#B91C1C">帥</text>
+</svg>
