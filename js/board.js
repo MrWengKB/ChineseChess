@@ -77,18 +77,34 @@ export class XiangqiBoard {
       el('stop', { offset: '100%', 'stop-color': '#E4BC7A' })
     );
 
-    // Ivory / sandalwood piece gradient
-    const pieceGrad = el('radialGradient', { id: 'pieceDiscGrad', cx: '35%', cy: '30%', r: '70%' });
+    // 2D Handcrafted Piece — Outer turned wood rim gradient (top-left light to bottom-right shadow)
+    const pieceRimGrad = el('linearGradient', { id: 'pieceRimGrad', x1: '18%', y1: '12%', x2: '85%', y2: '88%' });
+    pieceRimGrad.append(
+      el('stop', { offset: '0%', 'stop-color': '#FDF3DF' }),
+      el('stop', { offset: '45%', 'stop-color': '#DFBE8A' }),
+      el('stop', { offset: '100%', 'stop-color': '#9E703E' })
+    );
+
+    // 2D Handcrafted Piece — Ivory / boxwood satin face radial gradient
+    const pieceGrad = el('radialGradient', { id: 'pieceDiscGrad', cx: '36%', cy: '28%', r: '72%' });
     pieceGrad.append(
-      el('stop', { offset: '0%', 'stop-color': '#FFFDF8' }),
-      el('stop', { offset: '68%', 'stop-color': '#F5E7CC' }),
-      el('stop', { offset: '100%', 'stop-color': '#DCC091' })
+      el('stop', { offset: '0%', 'stop-color': '#FFFDF9' }),
+      el('stop', { offset: '55%', 'stop-color': '#F8ECD5' }),
+      el('stop', { offset: '88%', 'stop-color': '#EAD4AB' }),
+      el('stop', { offset: '100%', 'stop-color': '#D8B986' })
+    );
+
+    // Subtle specular top highlight on piece face
+    const pieceGlossGrad = el('linearGradient', { id: 'pieceGlossGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+    pieceGlossGrad.append(
+      el('stop', { offset: '0%', 'stop-color': '#FFFFFF', 'stop-opacity': '0.55' }),
+      el('stop', { offset: '55%', 'stop-color': '#FFFFFF', 'stop-opacity': '0.0' })
     );
 
     // Piece drop shadow
-    const shadow = el('filter', { id: 'pieceShadow', x: '-20%', y: '-20%', width: '140%', height: '145%' });
+    const shadow = el('filter', { id: 'pieceShadow', x: '-25%', y: '-20%', width: '150%', height: '155%' });
     shadow.append(
-      el('feDropShadow', { dx: '0', dy: '2.5', stdDeviation: '2', 'flood-color': '#4A2C12', 'flood-opacity': '0.32' })
+      el('feDropShadow', { dx: '0', dy: '3', stdDeviation: '2.2', 'flood-color': '#3E220C', 'flood-opacity': '0.38' })
     );
 
     // Check glow filter
@@ -114,7 +130,9 @@ export class XiangqiBoard {
 
     defs.append(
       boardGrad,
+      pieceRimGrad,
       pieceGrad,
+      pieceGlossGrad,
       shadow,
       checkGlow,
       mkArrow('hintArrowPrimary', '#15803D'),
@@ -312,9 +330,10 @@ export class XiangqiBoard {
       const isSelected = i === selected;
       const isCheckedKing = i === checkedKingIdx;
 
+      const liftY = isSelected ? -2.2 : 0;
       const pg = el('g', {
         class: `chess-piece${isSelected ? ' is-selected' : ''}${isCheckedKing ? ' is-checked' : ''}`,
-        transform: `translate(${x}, ${y})`,
+        transform: `translate(${x}, ${y + liftY})`,
       });
 
       if (isCheckedKing) {
@@ -330,38 +349,70 @@ export class XiangqiBoard {
 
       if (isSelected) {
         pg.appendChild(el('circle', {
-          cx: 0, cy: 0, r: PIECE_R + 4.5,
-          fill: 'rgba(217, 119, 6, 0.18)',
+          cx: 0, cy: 1, r: PIECE_R + 4.8,
+          fill: 'rgba(217, 119, 6, 0.20)',
           stroke: '#D97706',
           'stroke-width': 2.5,
           class: 'selected-ring',
         }));
       }
 
-      // Outer wooden/ivory disc
+      // 1. Physical wood base thickness rim
       pg.appendChild(el('circle', {
-        cx: 0, cy: 0, r: PIECE_R,
-        fill: 'url(#pieceDiscGrad)',
-        stroke: red ? '#991B1B' : '#374151',
-        'stroke-width': 1.8,
+        cx: 0, cy: 2.0, r: PIECE_R,
+        fill: red ? '#7A3E1E' : '#5E3D22',
         filter: 'url(#pieceShadow)',
       }));
 
-      // Inner decorative ring
+      // 2. Outer chamfered turned-wood bezel
       pg.appendChild(el('circle', {
-        cx: 0, cy: 0, r: PIECE_R - 3.6,
-        fill: 'none',
-        stroke: red ? '#B91C1C' : '#1F2937',
-        'stroke-width': 1.2,
-        opacity: '0.78',
+        cx: 0, cy: 0, r: PIECE_R,
+        fill: 'url(#pieceRimGrad)',
+        stroke: '#7D5128',
+        'stroke-width': 0.9,
       }));
 
-      // Piece calligraphy character
+      // 3. Satin ivory / boxwood inner face
+      pg.appendChild(el('circle', {
+        cx: 0, cy: 0, r: PIECE_R - 2.1,
+        fill: 'url(#pieceDiscGrad)',
+      }));
+
+      // 4. Subtle top specular sheen
+      pg.appendChild(el('ellipse', {
+        cx: -2.5, cy: -8.5, rx: 13.5, ry: 7.5,
+        fill: 'url(#pieceGlossGrad)',
+      }));
+
+      // 5. Traditional carved double border rings (outer main + inner hairline)
+      const inkColor = red ? '#B31B1B' : '#18222F';
+      pg.appendChild(el('circle', {
+        cx: 0, cy: 0, r: PIECE_R - 4.0,
+        fill: 'none',
+        stroke: inkColor,
+        'stroke-width': 1.65,
+        opacity: '0.88',
+      }));
+      pg.appendChild(el('circle', {
+        cx: 0, cy: 0, r: PIECE_R - 6.3,
+        fill: 'none',
+        stroke: inkColor,
+        'stroke-width': 0.65,
+        opacity: '0.52',
+      }));
+
+      // 6. Engraved Kaiti calligraphy character (highlight bevel + main lacquer/ink fill)
+      const label = PIECE_LABELS[piece] || piece;
       pg.appendChild(el('text', {
-        x: 0, y: 9.5,
+        x: 0.4, y: 10.2,
+        'text-anchor': 'middle',
+        class: 'piece-char piece-char-engrave',
+      }, label));
+      pg.appendChild(el('text', {
+        x: 0, y: 9.4,
         'text-anchor': 'middle',
         class: `piece-char ${red ? 'piece-red' : 'piece-black'}`,
-      }, PIECE_LABELS[piece] || piece));
+      }, label));
 
       this.pieceLayer.appendChild(pg);
     }

@@ -19,7 +19,8 @@
   --shadow-board: 0 12px 32px rgba(74, 44, 18, 0.18);
   --radius-md: 12px;
   --radius-sm: 8px;
-  --font-serif: 'STKaiti', 'Kaiti SC', 'KaiTi', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+  --font-kaiti: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'DFKai-SB', 'LXGW WenKai TC', 'LXGW WenKai', 'Songti SC', serif;
+  --font-serif: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'Songti SC', 'Noto Serif SC', Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 }
 
@@ -380,18 +381,23 @@ html, body {
 }
 
 .piece-char {
-  font-family: var(--font-serif);
-  font-size: 27px;
+  font-family: var(--font-kaiti);
+  font-size: 26.5px;
   font-weight: 700;
   pointer-events: none;
 }
 
+.piece-char-engrave {
+  fill: #FFFDF8;
+  opacity: 0.7;
+}
+
 .piece-red {
-  fill: var(--red-seal);
+  fill: #B31B1B;
 }
 
 .piece-black {
-  fill: var(--black-ink);
+  fill: #18222F;
 }
 
 .hit-target {
